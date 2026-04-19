@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODE MENU Call of Duty Garena - Download APK</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120,219,255,0.3) 0%, transparent 50%);
+            animation: bgShift 20s ease-in-out infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 2.5em;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffd23f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255,107,53,0.5);
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px #ff6b35); }
+            to { filter: drop-shadow(0 0 20px #f7931e); }
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #b0b0b0;
+            font-weight: 400;
+        }
+
+        .download-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .download-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .file-info {
+            margin-bottom: 30px;
+        }
+
+        .file-name {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .file-size {
+            color: #ffd23f;
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,107,53,0.6);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Page 2 Styles */
+        .vip-input-container {
+            text-align: center;
+        }
+
+        .vip-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #ffd23f;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        .vip-input {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.2em;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-family: 'Orbitron', monospace;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .vip-input:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 20px rgba(255,107,53,0.3);
+        }
+
+        .error-msg {
+            color: #ff4757;
+            font-size: 1.1em;
+            margin-top: 15px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .get-vip-btn {
+            background: linear-gradient(45deg, #00d2d3, #00b894);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,210,211,0.4);
+        }
+
+        /* Page 3 Styles */
+        .vip-packages {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .vip-package {
+            background: rgba(255,255,255,0.08);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vip-package:hover {
+            transform: translateY(-5px);
+            border-color: #ffd23f;
+            box-shadow: 0 15px 30px rgba(255,210,63,0.3);
+        }
+
+        .package-price {
+            font-size: 1.5em;
+            font-weight: 900;
+            color: #ffd23f;
+            margin-bottom: 5px;
+        }
+
+        .package-duration {
+            color: #b0b0b0;
+            font-size: 1.1em;
+        }
+
+        /* Page 4 Styles */
+        .payment-container {
+            text-align: center;
+        }
+
+        .gcash-info {
+            background: linear-gradient(135deg, #00d2d3, #00b894);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .gcash-number {
+            font-size: 2em;
+            font-weight: 900;
+            color: #fff;
+            margin: 10px 0;
+            background: rgba(0,0,0,0.3);
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .ref-input {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.2em;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-family: 'Orbitron', monospace;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .next-btn {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+        }
+
+        .loading {
+            display: none;
+            color: #ffd23f;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid #ffd23f;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .final-msg {
+            display: none;
+            color: #ff4757;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,71,87,0.1);
+            border-radius: 15px;
+            border: 2px solid rgba(255,71,87,0.3);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .logo {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <!-- Page 1: Download -->
+    <div id="page1" class="container">
+        <div class="header">
+            <div class="logo">COD GARENA</div>
+            <div class="subtitle">mode menu APK Download</div>
+              <div class="subtitle">🔫 AIMBOT - Laser accurate headshots
+👁️ WALLHACK - See through walls
+💥 MAGIC BULLET - Auto kill enemies
+🔇 NO RECOIL - Laser spray control
+⚡ SPEED HACK - Move 2x faster
+🦅 FLY HACK - Fly like drone
+∞ UNLIMITED AMMO - Never reload
+🛡️ GOD MODE - Invincible
+📍 ESP - Enemy names + distance
+🎯 RADAR HACK - Mini-map everywhere
+⚔️ ALL WEAPONS UNLOCKED
+💎 ALL SKINS FREE
+🏆 RANK BOOSTER
+🚫 100% ANTI-BAN-no-ban-report-safe-main_acc
+📱 Android 8+ Compatible
+🇵🇭 Garena PH Servers ONLY
+🔥 100% WORKING bypass until- December 2026</div>
+            
+        </div>
+        
+        <div class="download-card">
+            <div class="file-info">
+                <div class="file-name">Call of Duty Mode Menu Garena</div>
+               
+                <div class="file-size">Size: 1.90 GB</div>
+            </div>
+            <button class="download-btn" onclick="goToVipPage()">Download APK</button>
+        </div>
+    </div>
+
+    <!-- Page 2: VIP Code -->
+    <div id="page2" class="container" style="display: none;">
+        <div class="header">
+            <div class="logo">COD MENU</div>
+            <div class="subtitle">VIP Access Required</div>
+        </div>
+        
+        <div class="download-card">
+            <div class="vip-input-container">
+                <div class="vip-title">Enter VIP Code</div>
+                <div class="input-group">
+                    <input type="text" class="vip-input" id="vipCode" placeholder="Enter your VIP code here..." onkeypress="checkVipCode(event)">
+                    <div class="error-msg" id="errorMsg">❌ INVALID CODE</div>
+                </div>
+                <button class="get-vip-btn" onclick="goToPackages()">GET VIP CODE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: VIP Packages -->
+    <div id="page3" class="container" style="display: none;">
+        <div class="header">
+            <div class="logo">COD GARENA</div>
+            <div class="subtitle">Choose Your VIP Package</div>
+        </div>
+        
+        <div class="download-card">
+            <div class="vip-packages">
+                <div class="vip-package" onclick="selectPackage(200)">
+                    <div class="package-price">₱200</div>
+                    <div class="package-duration">Valid for 4 Weeks</div>
+                </div>
+                <div class="vip-package" onclick="selectPackage(300)">
+                    <div class="package-price">₱300</div>
+                    <div class="package-duration">Valid for 1 Month</div>
+                </div>
+                <div class="vip-package" onclick="selectPackage(400)">
+                    <div class="package-price">₱400</div>
+                    <div class="package-duration">Valid for 2 Months</div>
+                </div>
+                <div class="vip-package" onclick="selectPackage(500)">
+                    <div class="package-price">₱500</div>
+                    <div class="package-duration">Valid for 3 Months</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: GCash Payment -->
+    <div id="page4" class="container" style="display: none;">
+        <div class="header">
+            <div class="logo">COD GARENA</div>
+            <div class="subtitle">Complete Payment</div>
+        </div>
+        
+        <div class="download-card">
+            <div class="payment-container">
+                <div class="gcash-info">
+                    <div style="font-size: 1.5em; margin-bottom: 10px;">Pay via GCash</div>
+                    <div class="gcash-number">0927 043 8833</div>
+                    <div style="color: #fff; font-weight: 700;">Amount: ₱<span id="paymentAmount">200</span></div>
+                </div>
+                
+                <input type="text" class="ref-input" id="refNumber" placeholder="Enter Reference Number">
+                
+                <button class="next-btn" onclick="processPayment()">NEXT</button>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <div>Please wait while we verify your payment...</div>
+                </div>
+                
+                <div class="final-msg" id="finalMsg">
+                    ❌ INVALID REFERENCE<br>
+                    Please use a valid MOD MENU Call of Duty Garena reference number
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedAmount = 200;
+
+        function goToVipPage() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'flex';
+        }
+
+        function checkVipCode(event) {
+            if (event.key === 'Enter') {
+                const code = document.getElementById('vipCode').value.trim();
+                if (code === '') {
+                    document.getElementById('errorMsg').style.display = 'block';
+                }
+            }
+        }
+
+        function goToPackages() {
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page3').style.display = 'flex';
+        }
+
+        function selectPackage(amount) {
+            selectedAmount = amount;
+            document.getElementById('paymentAmount').textContent = amount;
+            
+            document.getElementById('page3').style.display = 'none';
+            document.getElementById('page4').style.display = 'flex';
+        }
+
+        function processPayment() {
+            const refInput = document.getElementById('refNumber');
+            if (refInput.value.trim() === '') {
+                alert('Please enter a reference number');
+                return;
+            }
+
+            document.querySelector('.next-btn').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+            refInput.style.display = 'none';
+
+            // Simulate 3-minute wait (180 seconds)
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('finalMsg').style.display = 'block';
+                document.querySelector('.next-btn').style.display = 'block';
+                refInput.style.display = 'block';
+                refInput.value = '';
+            }, 180000); // 3 minutes
+        }
+    </script>
+</body>
+</html>
